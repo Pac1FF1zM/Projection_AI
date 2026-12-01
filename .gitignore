@@ -24,9 +24,16 @@ experiments/backup_sw_v0.2/
 data/
 datasets/
 recordings/
+frames/
+crops/
+exports/
+private/
+consents/
 *.mp4
 *.avi
 *.mov
+*.mkv
+*.webm
 *.onnx
 *.pt
 *.pth

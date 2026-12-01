@@ -17,4 +17,4 @@ py -3.10 -m venv .venv-dg
 .\.venv-dg\Scripts\python.exe .\dg_eval\bench_dg.py --seconds 600 --out .\dg_eval\fp_run.csv
 ```
 
-- `dg_eval/fp_run.csv` — 10 минут обычной работы за ПК (30.11.2026): ложные срабатывания. Выводы — в `ML_ROADMAP.md`, задача DYN-02.
+- `dg_eval/fp_run.csv` — 10 минут обычной работы за ПК (30.11.2026): ложные срабатывания. Выводы — в `ROADMAP.md`: раздел «Справка» и журнал результатов.
