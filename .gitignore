@@ -1,0 +1,41 @@
+# Python environments and caches
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and local settings
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+.claude/
+
+# Third-party code cloned for experiments (see experiments/README.md)
+experiments/dynamic_gestures/
+
+# Datasets, recordings, model weights (too large / may contain people)
+data/
+datasets/
+recordings/
+*.mp4
+*.avi
+*.mov
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.zip
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
