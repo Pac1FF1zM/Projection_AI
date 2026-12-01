@@ -1,0 +1,101 @@
+{
+  "version": "sw-0.3",
+  "num_threads": -1,
+  "camera": {
+    "index": 0,
+    "width": 640,
+    "height": 480,
+    "fps": 60,
+    "mjpg": true,
+    "mirror": true
+  },
+  "recording": {
+    "mode": "all_frames",
+    "codec": "MJPG",
+    "quality": 95,
+    "fps": 30,
+    "dir": "recordings",
+    "min_free_gb": 2.0,
+    "protocol": {
+      "countdown_ms": 2000,
+      "active_ms": 3000,
+      "rest_ms": 1500,
+      "reps": 2,
+      "swipe_countdown_ms": 1500,
+      "swipe_active_ms": 1500,
+      "swipe_reps": 5
+    }
+  },
+  "detector": {
+    "path": "",
+    "input_w": 320,
+    "input_h": 320,
+    "letterbox": true,
+    "output_format": "xyxy_score",
+    "conf_threshold": 0.55,
+    "nms_threshold": 0.45,
+    "interval": 2,
+    "search_interval": 2
+  },
+  "classifier": {
+    "path": "",
+    "input_w": 224,
+    "input_h": 224,
+    "color": "RGB",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "output": "logits",
+    "temperature": 1.0,
+    "bbox_expand": 1.35
+  },
+  "classes": [
+    "no_gesture",
+    "like",
+    "dislike",
+    "palm",
+    "fist",
+    "peace",
+    "ok",
+    "rock",
+    "call"
+  ],
+  "thresholds": {
+    "default": 0.85,
+    "palm": 0.92
+  },
+  "smoothing": {
+    "ema_alpha": 0.45,
+    "hold_ms": 350,
+    "cooldown_ms": 700,
+    "release_ms": 150,
+    "still_ratio": 0.3
+  },
+  "swipe": {
+    "pose": "palm",
+    "min_dist_ratio": 1.5,
+    "min_ms": 250,
+    "max_ms": 1000,
+    "gap_ms": 150,
+    "dir_ratio": 2.0
+  },
+  "motion_gate": {
+    "pixel_diff": 12,
+    "area_percent": 0.15,
+    "grace_ms": 700
+  },
+  "actions": {
+    "SWIPE_LEFT": "key:left",
+    "SWIPE_RIGHT": "key:right",
+    "SWIPE_UP": "key:up",
+    "SWIPE_DOWN": "key:down",
+    "fist": "key:space"
+  }
+}

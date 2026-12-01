@@ -1,0 +1,139 @@
+{
+  "version": "dg-test",
+  "num_threads": -1,
+  "camera": {
+    "index": 0,
+    "width": 640,
+    "height": 480,
+    "fps": 60,
+    "mjpg": true,
+    "mirror": true
+  },
+  "recording": {
+    "fps": 30
+  },
+  "detector": {
+    "path": "models/hand_detector_raw.onnx",
+    "input_w": 320,
+    "input_h": 240,
+    "letterbox": false,
+    "output_format": "boxes_scores",
+    "conf_threshold": 0.5,
+    "nms_threshold": 0.45,
+    "interval": 2,
+    "search_interval": 2,
+    "color": "RGB",
+    "mean": [
+      0.4980392156862745,
+      0.4980392156862745,
+      0.4980392156862745
+    ],
+    "std": [
+      0.5019607843137255,
+      0.5019607843137255,
+      0.5019607843137255
+    ],
+    "normalized": true,
+    "boxes_output": "boxes",
+    "scores_output": "scores",
+    "background_class": true
+  },
+  "classifier": {
+    "path": "models/crops_classifier.onnx",
+    "input_w": 128,
+    "input_h": 128,
+    "color": "RGB",
+    "mean": [
+      0.4980392156862745,
+      0.4980392156862745,
+      0.4980392156862745
+    ],
+    "std": [
+      0.5019607843137255,
+      0.5019607843137255,
+      0.5019607843137255
+    ],
+    "output": "logits",
+    "temperature": 1.0,
+    "bbox_expand": 1.0,
+    "square_crop": true
+  },
+  "classes": [
+    "hand_down",
+    "hand_right",
+    "hand_left",
+    "thumb_index",
+    "thumb_left",
+    "thumb_right",
+    "thumb_down",
+    "half_up",
+    "half_left",
+    "half_right",
+    "half_down",
+    "part_hand_heart",
+    "part_hand_heart2",
+    "fist_inverted",
+    "two_left",
+    "two_right",
+    "two_down",
+    "grabbing",
+    "grip",
+    "point",
+    "call",
+    "three3",
+    "little_finger",
+    "middle_finger",
+    "dislike",
+    "fist",
+    "four",
+    "like",
+    "mute",
+    "ok",
+    "one",
+    "palm",
+    "peace",
+    "peace_inverted",
+    "rock",
+    "stop",
+    "stop_inverted",
+    "three",
+    "three2",
+    "two_up",
+    "two_up_inverted",
+    "three_gun",
+    "one_left",
+    "one_right",
+    "one_down"
+  ],
+  "thresholds": {
+    "default": 0.85,
+    "palm": 0.92
+  },
+  "smoothing": {
+    "ema_alpha": 0.45,
+    "hold_ms": 350,
+    "cooldown_ms": 700,
+    "release_ms": 150,
+    "still_ratio": 0.3
+  },
+  "swipe": {
+    "pose": "palm",
+    "min_dist_ratio": 1.5,
+    "min_ms": 250,
+    "max_ms": 1000,
+    "gap_ms": 150,
+    "dir_ratio": 2.0
+  },
+  "motion_gate": {
+    "pixel_diff": 12,
+    "area_percent": 0.15,
+    "grace_ms": 700
+  },
+  "actions": {
+    "SWIPE_LEFT": "key:left",
+    "SWIPE_RIGHT": "key:right",
+    "SWIPE_UP": "key:up",
+    "SWIPE_DOWN": "key:down",
+    "fist": "key:space"
+  }
+}

@@ -18,6 +18,7 @@ credentials*
 
 # Third-party code cloned for experiments (see experiments/README.md)
 experiments/dynamic_gestures/
+experiments/backup_sw_v0.2/
 
 # Datasets, recordings, model weights (too large / may contain people)
 data/
@@ -31,6 +32,13 @@ recordings/
 *.pth
 *.ckpt
 *.zip
+
+# C++ build and runtime output
+build/
+cmake-build-*/
+events/
+benchmarks/
+test_recordings/
 
 # OS / editor junk
 .DS_Store
