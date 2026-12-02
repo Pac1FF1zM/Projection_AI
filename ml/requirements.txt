@@ -1,0 +1,7 @@
+# PyTorch ставится отдельно, со сборкой CUDA 12.8 (нужна для RTX 5070 / sm_120, работает и на RTX 30xx/40xx):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+onnx
+onnxruntime
+pyyaml
+pillow
+numpy

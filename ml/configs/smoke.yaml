@@ -1,0 +1,51 @@
+# Пробный прогон пайплайна на маленьком поднаборе HaGRIDv2 (ноутбук).
+# Для полного обучения в лабе — скопировать в full.yaml: пути к данным, все 34 класса, больше эпох.
+
+data:
+  annotations: experiments/data/hagrid_test/ann            # распакованный annotations.zip
+  images: experiments/data/hagrid_test/subset/images       # images/<split>/<class>/<id>.jpg
+  manifest: experiments/data/hagrid_test/subset/manifest.csv
+  crops: experiments/data/hagrid_test/subset/crops
+
+# Классы, на которых учим. Полный прогон — все 33 жеста HaGRIDv2 + no_gesture.
+classes: [no_gesture, palm, stop, fist, like, one, peace, ok, four, call]
+
+# Продуктовые группы (ROADMAP, раздел 2). Всё, что не перечислено, — группа "nothing".
+groups:
+  open_hand: [palm, stop]
+  fist: [fist]
+  like: [like]
+  nothing: [no_gesture]
+
+crops:
+  size: 224
+  bbox_expand: 1.35     # как bbox_expand в C++ config.json
+  square: true          # как square_crop в C++
+
+augment:
+  lowres_p: 0.5         # имитация руки на 3–4 м
+  lowres_min: 24
+  lowres_max: 96
+  rotate: 30            # не больше ±30°: like ↔ dislike — одна поза, повёрнутая на 180°
+  brightness: 0.4
+  contrast: 0.4
+  saturation: 0.3
+  blur_p: 0.3
+  hflip: true           # статика; для свайпов отражение меняет метку
+
+model:
+  name: resnet18        # resnet18 | mobilenet_v3_large
+  pretrained: true      # веса ImageNet
+
+train:
+  epochs: 8
+  overfit_epochs: 40
+  batch_size: 64
+  lr: 0.0005
+  weight_decay: 0.05
+  label_smoothing: 0.1
+  amp: true
+  num_workers: 2        # на ноутбуке с 8 ГБ памяти больше не надо
+  seed: 0
+
+run_dir: experiments/runs/smoke_resnet18
