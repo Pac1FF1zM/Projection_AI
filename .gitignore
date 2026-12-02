@@ -19,6 +19,7 @@ credentials*
 # Third-party code cloned for experiments (see experiments/README.md)
 experiments/dynamic_gestures/
 experiments/backup_sw_v0.2/
+experiments/runs/
 
 # Datasets, recordings, model weights (too large / may contain people)
 data/
