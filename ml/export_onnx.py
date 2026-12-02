@@ -7,6 +7,7 @@
 """
 
 import argparse
+import json
 import os
 
 import numpy as np
@@ -49,6 +50,29 @@ def main():
               os.path.join(cfg["run_dir"], "classifier_onnx.json"))
     print(f"[ONNX] {path} ({os.path.getsize(path) / 1e6:.1f} МБ); "
           f"PyTorch vs ONNX Runtime: max |Δ| = {max_diff:.2e}, совпадение top-1 {agree}/{n}")
+
+    # Блок для C++ config.json. Температура — из калибровки (evaluate.py): без неё вероятности
+    # занижены (label smoothing), и пороги срабатывания в C++ почти никогда не достигаются.
+    eval_path = os.path.join(cfg["run_dir"], "eval.json")
+    if not os.path.exists(eval_path):
+        raise SystemExit("[ERROR] Нет eval.json — сначала evaluate.py (нужна температура калибровки).")
+    with open(eval_path, encoding="utf-8") as f:
+        temperature = round(json.load(f)["temperature"], 4)
+    groups = {g: m for g, m in cfg["groups"].items()}
+    rest = [c for c in classes if not any(c in m for m in groups.values())]
+    groups.setdefault("nothing", [])
+    groups["nothing"] = groups["nothing"] + [c for c in rest if c not in groups["nothing"]]
+    snippet = {
+        "version": f"ml-{os.path.basename(cfg['run_dir'])}",
+        "classifier": {"path": "models/classifier.onnx", "input_w": size, "input_h": size, "color": "RGB",
+                       "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225], "output": "logits",
+                       "temperature": temperature, "bbox_expand": cfg["crops"]["bbox_expand"],
+                       "square_crop": bool(cfg["crops"]["square"])},
+        "classes": classes,
+        "class_groups": groups,  # для E5.2 (C++ пока не читает)
+    }
+    save_json(snippet, os.path.join(cfg["run_dir"], "cpp_config.json"))
+    print(f"[C++] блок для config.json: {os.path.join(cfg['run_dir'], 'cpp_config.json')} (temperature {temperature})")
 
 
 if __name__ == "__main__":

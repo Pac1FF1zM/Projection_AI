@@ -50,5 +50,7 @@ python ml/export_onnx.py    --config ml/configs/smoke.yaml
 ## Для C++ рантайма
 
 - Модель отдаёт **логиты** всех классов; вход 1×3×224×224, RGB, mean/std ImageNet.
-- В `config.json`: `classifier.temperature` = T из `eval.json` (калибровка), `bbox_expand: 1.35`, `square_crop: true`, `classes` — в порядке из конфига обучения.
+- `export_onnx.py` пишет `cpp_config.json` — готовый блок для C++ `config.json`: `classifier` (с `temperature` из калибровки, `bbox_expand: 1.35`, `square_crop: true`), `classes` в порядке обучения и `class_groups` (для E5.2). Порядок шагов: `evaluate.py` → `export_onnx.py`.
+- **Температура обязательна.** Из-за label smoothing модель занижает уверенность (в пробном прогоне T ≈ 0,5); без неё вероятности почти не доходят до порогов C++ (0,85–0,92).
 - Пороги срабатывания задаются по **откалиброванным** вероятностям.
+- Балансировка классов — `train.balance_power` в конфиге (1 — поровну): в HaGRID `no_gesture` в разы больше остальных.

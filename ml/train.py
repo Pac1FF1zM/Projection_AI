@@ -18,7 +18,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 from PIL import Image, ImageFilter
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import models, transforms
 
 from common import confusion, git_commit, load_config, metrics_from_cm, save_json, set_seed
@@ -81,6 +81,20 @@ def load_rows(cfg, split):
         return [r for r in csv.DictReader(f) if r["split"] == split and r["label"] in cfg["classes"]]
 
 
+def balanced_sampler(rows, power, seed):
+    """Сэмплер против перекоса классов: вес примера = 1 / (число примеров класса)^power.
+
+    power = 1 — все классы в среднем поровну, 0.5 — мягкая балансировка, 0 — без неё.
+    В HaGRID `no_gesture` в разы больше остальных: вторая рука на снимке размечена им.
+    """
+    counts = {}
+    for r in rows:
+        counts[r["label"]] = counts.get(r["label"], 0) + 1
+    weights = torch.tensor([counts[r["label"]] ** -power for r in rows], dtype=torch.double)
+    return WeightedRandomSampler(weights, num_samples=len(rows), replacement=True,
+                                 generator=torch.Generator().manual_seed(seed)), counts
+
+
 def build_model(name, n_classes, pretrained):
     if name == "resnet18":
         m = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None)
@@ -124,8 +138,13 @@ def main():
         train_rows = val_rows = train_rows[:args.overfit]
     root = cfg["data"]["crops"]
     workers = t["num_workers"]
+    power = 0.0 if args.overfit else float(t.get("balance_power", 0.0))
+    sampler, counts = balanced_sampler(train_rows, power, t["seed"]) if power > 0 else (None, None)
+    if counts:
+        print(f"[BALANCE] power {power}: " + ", ".join(f"{c} {counts.get(c, 0)}" for c in classes))
     train_dl = DataLoader(CropDataset(root, train_rows, classes, tf_train), batch_size=t["batch_size"],
-                          shuffle=True, num_workers=workers, pin_memory=True, persistent_workers=workers > 0)
+                          shuffle=sampler is None, sampler=sampler, num_workers=workers, pin_memory=True,
+                          persistent_workers=workers > 0)
     val_dl = DataLoader(CropDataset(root, val_rows, classes, build_transforms(cfg, False)),
                         batch_size=t["batch_size"], num_workers=workers, pin_memory=True,
                         persistent_workers=workers > 0)  # на Windows запуск процессов загрузки — секунды на эпоху

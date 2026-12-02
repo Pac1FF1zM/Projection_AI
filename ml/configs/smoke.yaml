@@ -44,6 +44,7 @@ train:
   lr: 0.0005
   weight_decay: 0.05
   label_smoothing: 0.1
+  balance_power: 1.0    # 1 — классы поровну (no_gesture в HaGRID в 3–7 раз больше), 0.5 — мягко, 0 — выкл.
   amp: true
   num_workers: 2        # на ноутбуке с 8 ГБ памяти больше не надо
   seed: 0
